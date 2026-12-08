@@ -88,9 +88,10 @@ Every tool below takes `app_id` (from `apps_list`). Read the tool's own descript
 | What a store is entitled to right now | `entitlements_explain` |
 | CRM fields and segments | `custom_fields_list`, `crm_segments_list`, `crm_segment_get`, `custom_field_values_set` |
 | Emails | `emails_list`, `email_get`, `emails_variables_list`, `email_create` and `email_update` (inactive drafts and metadata only) |
+| Email campaigns | `email_campaigns_list`, `email_campaign_get` (for a draft, its launch check lists what blocks the launch), `email_campaign_create` and `email_campaign_update` (drafts only) |
 | Automations | `automations_catalog_get` first, then `automation_create` or `automation_create_from_template` (a catalog template with its starter emails, all inactive), `automation_update` (inactive only), `automation_test_run` (dry run, sends nothing) |
 
-An agent never writes an email body: the only body is Meridian's own starter copy from `automation_create_from_template`. Activating an email or automation, live sends, prices and discounts stay in the dashboard. Say so instead of looking for a workaround.
+An agent never writes an email body: the only body is Meridian's own starter copy from `automation_create_from_template`. Activating an email or automation, launching or scheduling a campaign, live sends, prices and discounts stay in the dashboard. Say so instead of looking for a workaround.
 
 ## When something is refused
 
