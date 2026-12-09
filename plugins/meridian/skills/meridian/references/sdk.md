@@ -67,6 +67,6 @@ Server side: `meridian.track({ shop, eventKey, quantity, idempotencyKey })`, or 
 - **Rate limits.** Reads and tracking share 120 requests a minute per shop token, billing writes 30. Batch with `trackMany`, never `Promise.all` over `track`.
 - **The pages need App Bridge.** The pricing and account pages render Polaris web components, so they live in the embedded admin.
 - **Serverless hosting** starts every instance with a cold token cache. Persist the token with `mintShopTokenDetailed`.
-- **Webhook topics** added in the dashboard reach installed stores at their next `afterAuth`. `meridian.registerWebhooks({ shop, accessToken })` applies them at once.
+- **Webhook topics** added in the dashboard or with `webhook_routes_update` reach installed stores at their next `afterAuth` (at once on an app deployed on Meridian). `meridian.registerWebhooks({ shop, accessToken })` applies them at once.
 - **Forwarded webhooks**: verify with `verifyMeridianWebhookDetailed` against the raw body, and take the shop and topic from what it returns, not from a header. See `sdk-webhooks.mdx`.
 - **`402 PLAN_LIMIT_REACHED`** is the developer's Meridian quota. Log it, never show it to a merchant.
