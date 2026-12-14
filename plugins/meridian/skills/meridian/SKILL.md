@@ -87,6 +87,7 @@ Every tool below takes `app_id` (from `apps_list`). Read the tool's own descript
 | Route a Shopify webhook to a handler | `webhook_routes_update`, naming only the topics to change. `forward_path` is the handler's path, and null forwards nothing. Stopping a topic that receives events needs `confirm: true`. Then `webhook_test_send` sends Shopify's sample to an environment. Never retry it on your own. |
 | Shopify API deprecations affecting the app | `shopify_alerts_list`, `shopify_alert_get` |
 | What a store is entitled to right now | `entitlements_explain` |
+| What files are in the app's storage bucket | `storage_objects_list` with `environment_id`: one folder level per call, metadata only. Downloading and deleting a file stay in the dashboard. |
 | CRM fields and segments | `custom_fields_list`, `crm_segments_list`, `crm_segment_get`, `custom_field_values_set` |
 | Emails | `emails_list`, `email_get`, `emails_variables_list`, `email_create` and `email_update` (inactive drafts and metadata only) |
 | Email campaigns | `email_campaigns_list`, `email_campaign_get` (for a draft, its launch check lists what blocks the launch), `email_campaign_create` and `email_campaign_update` (drafts only) |
