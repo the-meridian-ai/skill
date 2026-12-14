@@ -42,7 +42,7 @@ A new app usually goes through all four references in that order: setup, SDK, lo
 
 **Confirm in chat before you do these**, naming exactly what will happen:
 
-- Deploying to production (`deployment_create`, or `meridian deploy` as in "Production changes from the CLI" below), promoting to production, or rolling back (`deployment_rollback`, or `meridian rollback`).
+- Deploying to production (`deployment_create`, or `meridian deploy` or `meridian release` as in "Production changes from the CLI" below), promoting to production, or rolling back (`deployment_rollback`, or `meridian rollback`).
 - `meridian db reset`, `dev_database_reset`, or anything else that drops data.
 - `automation_update` on an automation that is already active, or `custom_field_values_set` on a real store.
 - Setting a secret, changing any variable on production or for all environments, or deleting any variable. Name the key, the scope and the environment.
@@ -54,9 +54,10 @@ A new app usually goes through all four references in that order: setup, SDK, lo
 
 - Development and staging: change a setting yourself with `environment_update`, then tell the user what you set. Nothing in production changes.
 - Production: nothing without the user's yes in chat, as listed above. There is no production setting you may change without asking.
-- The Shopify client ID is public: after the user's yes, set it with `sdk_credentials_set`. The client secret is a secret: ask the user to type it in the dashboard (App settings, Meridian SDK). Use `sdk_credentials_set` for it only when the value is already in the project's untracked local environment and you can pass it without printing it.
+- The Shopify client ID and secret: first offer Connect with Shopify on the Shopify app card (App settings, Integrations; `shopify_accounts_list` with the `app_id` gives the link as `app.connect_url`): Meridian reads both from Shopify once the user confirms a code in their browser. Otherwise the client ID is public: after the user's yes, set it with `sdk_credentials_set`. The client secret is a secret: ask the user to type it on that card. Use `sdk_credentials_set` for it only when the value is already in the project's untracked local environment and you can pass it without printing it.
+- A Shopify sign-in is the user's own and happens only in their browser: never ask them for a Shopify password, code or token, and never start one for them.
 
-**Production changes from the CLI** (any `meridian` command that writes to production: `meridian deploy` and `meridian rollback` to production, `meridian env set` and `meridian env unset` on production or with `--all-environments`). The CLI token is enough for development and staging. A production change also asks a confirmation question before it is sent, and needs production access, which the user approves in their browser for a limited time. Go in this order:
+**Production changes from the CLI** (any `meridian` command that writes to production: `meridian deploy`, `meridian release` and `meridian rollback` to production, `meridian env set` and `meridian env unset` on production or with `--all-environments`). The CLI token is enough for development and staging. A production change also asks a confirmation question before it is sent, and needs production access, which the user approves in their browser for a limited time. Go in this order:
 
 1. Ask in the chat first, naming the action, the app and the environment, and wait for the user's agreement.
 2. When the command needs production access, check it with `meridian whoami --json`: `production_grant_expires_at` is when it ends, null without it. Without it, or when the CLI refuses with `Run: meridian login --production`, start `meridian login --production --json` in the background. It puts the link and the code on stderr and waits up to 15 minutes. Give the user the link and the code, ask them to approve it in their browser, and never approve anything yourself. Do not pass `--for`: keep the default of 1 hour unless the user asks for another duration. Once they approved, check `meridian whoami --json` again.

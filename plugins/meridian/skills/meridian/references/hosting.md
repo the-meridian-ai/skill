@@ -31,7 +31,7 @@ You cannot do these. List the missing ones for the user:
 
 - **Add a development or staging environment**: `environment_create` with the `type`, once the user agrees. The plan decides how many an app may have (Staging is Enterprise only). The production environment already exists. After adding a development environment, call `environments_list` again and read where a push lands: pushes that deployed to production because there was no development environment now deploy to the new one.
 - **Release command, health check path, container port, compute**: `environment_update` with the `environment_id` and only the settings to change. On development and staging, do it and tell the user. On production, ask first and pass `confirm: true` only after their yes.
-- **Shopify client ID and secret**: `sdk_credentials_set` with `confirm: true`, after the user's yes. Set the client ID yourself. Ask the user to type the client secret in the dashboard (App settings, Meridian SDK) unless it is already in the project's untracked local environment and you can pass it without printing it.
+- **Shopify client ID and secret**: first offer Connect with Shopify on the Shopify app card (App settings, Integrations; the link is `app.connect_url` of `shopify_accounts_list`), which reads both from Shopify once the user confirms a code in their browser. Otherwise `sdk_credentials_set` with `confirm: true`, after the user's yes. Set the client ID yourself. Ask the user to type the client secret on that card unless it is already in the project's untracked local environment and you can pass it without printing it.
 
 The port and the compute settings are applied to the running service on save, with no deploy: a wrong port takes the running app down, so check the port the server listens on first. Compute values above the plan are lowered to it, and the answer returns what was saved.
 
@@ -58,6 +58,8 @@ Variables, secrets, the Shopify credentials, the release command and the health 
 | Running release command | The migration fails. Read its output in the deploy log |
 | Verifying | The container stops at boot or does not listen on the container port, so Cloud Run never reports it ready, and the health check path redirects, needs auth or answers non-200 |
 | Runtime errors after success | A missing variable (`managed_variables_list`, `secrets_list`) or a schema mismatch (`database_schema_get`) |
+
+A deploy moves the server only. Extensions and the app configuration reach merchants through a Shopify release, which runs on the user's machine with their own Shopify CLI login: never claim Meridian released them. `meridian release` does both in order (stage the Shopify version, deploy, release once the deploy succeeded). After a production deploy whose commits changed `extensions/` or a `shopify.app*.toml`, Hosting shows "Shopify still serves the previous app version" with the command to run, until `meridian release` reports the version or a member clicks Mark as released. Read `docs_get` on `deployment` for the detail.
 
 `deployment_rollback`, or `meridian rollback` in a terminal, sends traffic back to an earlier succeeded deployment with no rebuild. `meridian rollback` goes back to the deployment before the live one unless `--to <deployment-id>` names another, and a second rollback in a row goes one step further back. Ask the user before either, naming the app and the environment, and the deployment when you name one. To production, `meridian rollback` also follows "Production changes from the CLI" in `SKILL.md`.
 
