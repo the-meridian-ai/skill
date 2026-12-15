@@ -55,7 +55,7 @@ meridian link --org <org-slug> --app <app-slug>
 
 This writes `.meridian/project.json` (commit it, it holds no secret) and `.meridian/.gitignore`. With one organization or one app the CLI picks it. Add `--force` to relink a linked project.
 
-No app yet: the user creates it in the dashboard (Create app). For the Shopify app's client ID and secret, first offer Connect with Shopify on the app's Shopify app card (App settings, Integrations; `shopify_accounts_list` with the `app_id` gives the link as `app.connect_url`): Meridian reads both from Shopify once the user confirms a code in their browser. Typing them by hand is the fallback; to replace them later, see `sdk_credentials_set` in `references/hosting.md`.
+No app yet: the user creates it in the dashboard (Create app). For the Shopify app's client ID and secret, first offer Connect with Shopify on the app's Shopify credentials card (App settings, Integrations; `shopify_accounts_list` with the `app_id` gives the link as `app.connect_url`): Meridian reads both from Shopify once the user confirms a code in their browser. Typing them by hand is the fallback; to replace them later, see `sdk_credentials_set` in `references/hosting.md`.
 
 ## 5. Install this skill in the project
 
